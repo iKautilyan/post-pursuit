@@ -256,7 +256,7 @@ def tailor_documents_for_job(job_id: str, api_key: Optional[str] = None, force: 
     job_title = job.get("title") or "Software Engineer"
     job_company = job.get("company") or "Hiring Company"
     job_location = job.get("location") or "Target Location"
-    job_desc = job.get("description") or "Frontend / Full Stack Engineering role."
+    job_desc = job.get("description") or "Developer / Engineering role."
 
     # ----------------------------------------------------
     # Unified Single-Prompt Generation
@@ -279,7 +279,7 @@ CRITICAL RULES:
 1. PRESERVE COMPILATION INTEGRITY: Keep the exact LaTeX document structure, preamble, package imports, margins, fontenc, and custom commands (\\sectiontitle, \\experience, \\clientproject) intact so it compiles flawlessly.
 2. ABSOLUTE TRUTHFULNESS: Never invent companies, dates, degrees, or fabricate fake jobs. Keep all company names (Fractal Analytics, Dragonfruit, Avataar, Holosuit), dates, and client projects (Mercedes-Benz, Mondelez, Pepperfry, Samsung) factual.
 3. TAILOR THE SUMMARY: Rewrite the \\sectiontitle{{Summary}} to position the candidate strongly for THIS specific role and company, emphasizing relevant 6+ years of full-stack engineering, performance, security, and the tech stack requested.
-4. OPTIMIZE THE SKILLS SECTION: Reorder and front-load the specific technologies and tools requested in the JD (e.g. React, TypeScript, Next.js, FastAPI, Python, Docker, Redis, etc.) under the existing categories.
+4. OPTIMIZE THE SKILLS SECTION: Reorder and front-load the specific technologies and tools requested in the JD under the existing categories.
 5. REFINE EXPERIENCE BULLETS: In \\sectiontitle{{Experience}}, selectively emphasize, reword, or bring forward bullet points that demonstrate accomplishments directly matching the requirements in the job description (e.g. high performance UI, analytics, API design, security, caching, testing).
 6. COVER LETTER: A compelling, persuasive 3-to-4 paragraph letter addressed to Hiring Team at {job_company}. Connect past achievements to the challenges described in the JD.
 
@@ -305,10 +305,10 @@ Your response MUST contain exactly two sections separated by delimiters:
         cover_letter_text = (
             f"Dear Hiring Team at {job_company},\n\n"
             f"I am writing to express my enthusiastic interest in the {job_title} role at {job_company}. "
-            f"With over 6 years of experience building high-performance web applications and analytics platforms "
-            f"using React, TypeScript, and Python, I am confident in my ability to deliver immediate value to your team.\n\n"
-            f"Throughout my career at Fractal Analytics, Dragonfruit, and Avataar, I have led end-to-end development of "
-            f"scalable, secure applications for enterprise clients including Mercedes-Benz and US retailers. "
+            f"With over 6 years of experience building high-performance applications and analytics platforms "
+            f". I am confident in my ability to deliver immediate value to your team.\n\n"
+            f"Throughout my career, I have led end-to-end development of "
+            f"scalable, secure applications for enterprise clients including Daimler Trucks and some government institiutions. "
             f"I look forward to discussing how my background aligns with your engineering goals."
         )
 
@@ -337,8 +337,8 @@ Your response MUST contain exactly two sections separated by delimiters:
 
     # Build & Compile Cover Letter PDF
     cl_latex = build_cover_letter_latex(
-        candidate_name=profile.get("name", "Ritobrita De"),
-        candidate_email=profile.get("email", "deritobrita@gmail.com"),
+        candidate_name=profile.get("name", "Kautilyan I"),
+        candidate_email=profile.get("email", "ikautilyan@gmail.com"),
         candidate_location=profile.get("location", "Bangalore, India"),
         company=job_company,
         title=job_title,

@@ -271,7 +271,7 @@ def apply_filters(job, profile=None):
         title_score = 0.0
         if role_matched:
             title_score += 3.5
-        if any(skill in title.lower() for skill in ["react", "frontend", "fullstack", "typescript"]):
+        if any(skill in title.lower() for skill in ["unity"]):
             title_score += 2.5
         result.score = round(min(6.0, title_score), 1)
         return result
